@@ -30,7 +30,7 @@ jobs:
             sleep 2
           done
           mkdir -p ../dist
-          curl -sS -o ../dist/stats.svg "http://localhost:9000/api?username=XYun553&show_icons=true&theme=tokyonight&hide_border=true&hide_rank=true"
+          curl -sS -o ../dist/stats.svg "http://localhost:9000/api?username=XYun553&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=true"
           curl -sS -o ../dist/top-langs.svg "http://localhost:9000/api/top-langs/?username=XYun553&layout=compact&langs_count=8&theme=tokyonight&hide_border=true"
           ls -l ../dist
 
