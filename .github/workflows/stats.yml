@@ -11,26 +11,28 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Start github-readme-stats
-        run: |
-          docker run -d --name grs -p 9000:80 \
-            -e PAT_1="${{ secrets.PAT_1 || secrets.GITHUB_TOKEN }}" \
-            ghcr.io/anuraghazra/github-readme-stats
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-      - name: Wait for the server
+      - name: Generate SVGs
+        env:
+          PAT_1: ${{ secrets.PAT_1 || secrets.GITHUB_TOKEN }}
         run: |
+          git clone --depth 1 https://github.com/anuraghazra/github-readme-stats
+          cd github-readme-stats
+          npm ci --ignore-scripts
+          npm install express --no-save
+          node express.js &
           for i in $(seq 1 30); do
             code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:9000/api/status || true)
             if [ "$code" != "000" ]; then echo "server responded with $code"; break; fi
             sleep 2
           done
-
-      - name: Fetch SVGs
-        run: |
-          mkdir -p dist
-          curl -sS -o dist/stats.svg "http://localhost:9000/api?username=XYun553&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=true"
-          curl -sS -o dist/top-langs.svg "http://localhost:9000/api/top-langs/?username=XYun553&layout=compact&langs_count=8&theme=tokyonight&hide_border=true"
-          ls -l dist
+          mkdir -p ../dist
+          curl -sS -o ../dist/stats.svg "http://localhost:9000/api?username=XYun553&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=true"
+          curl -sS -o ../dist/top-langs.svg "http://localhost:9000/api/top-langs/?username=XYun553&layout=compact&langs_count=8&theme=tokyonight&hide_border=true"
+          ls -l ../dist
 
       - name: Push SVGs to the stats branch
         uses: crazy-max/ghaction-github-pages@v4
