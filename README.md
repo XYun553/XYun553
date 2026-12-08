@@ -36,8 +36,8 @@
 ## 📊 提交概览
 
 <p align="center">
-  <img width="31%" src="https://github-readme-stats.vercel.app/api?username=XYun553&show_icons=true&include_all_commits=true&theme=tokyonight&hide_border=true&hide_rank=true" alt="GitHub 统计" />
-  <img width="31%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=XYun553&layout=compact&langs_count=8&theme=tokyonight&hide_border=true" alt="语言占比（个人仓库）" />
+  <img width="31%" src="https://github.com/XYun553/XYun553/blob/stats/stats.svg" alt="GitHub 统计" />
+  <img width="31%" src="https://github.com/XYun553/XYun553/blob/stats/top-langs.svg" alt="语言占比（个人仓库）" />
 </p>
 
 <p align="center">
